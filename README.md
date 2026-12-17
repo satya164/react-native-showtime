@@ -1,8 +1,10 @@
 # react-native-showtime
 
-React Native wrapper for [ShowTime](https://github.com/KaneCheshire/ShowTime). ShowTime is a library that displays all your taps and gestures on screen. Useful for recordings, demos, and presentations.
+React Native port of [ShowTime](https://github.com/KaneCheshire/ShowTime). ShowTime is a library that displays all your taps and gestures on screen. Useful for recordings, demos, and presentations.
 
 <img src="./demo.webp" alt="Demo" width="402" />
+
+All credits to [Kane Cheshire](https://github.com/KaneCheshire) for the original ShowTime library.
 
 ## Installation
 

@@ -1,9 +1,6 @@
 #import "RNShowTime.h"
-#if __has_include("RNShowTime/RNShowTime-Swift.h")
-#import "RNShowTime/RNShowTime-Swift.h"
-#else
-#import "RNShowTime-Swift.h"
-#endif
+#import "RNShowTimeTouches.h"
+
 #import <React/RCTConvert.h>
 
 @implementation RNShowTime
@@ -14,17 +11,27 @@ RCT_EXPORT_MODULE(ShowTime)
   const auto configCopy = config;
 
   dispatch_async(dispatch_get_main_queue(), ^{
+    auto &showTime = showTimeConfig();
+
     if (configCopy.enabled() != nil) {
-      [ShowTimeConfigHelper setEnabled:configCopy.enabled()];
+      NSString *enabled = configCopy.enabled();
+
+      if ([enabled isEqualToString:@"always"]) {
+        showTime.enabled = ShowTimeEnabled::Always;
+      } else if ([enabled isEqualToString:@"never"]) {
+        showTime.enabled = ShowTimeEnabled::Never;
+      } else if ([enabled isEqualToString:@"debugOnly"]) {
+        showTime.enabled = ShowTimeEnabled::DebugOnly;
+      }
     }
 
     if (configCopy.fillColorAuto().has_value() && configCopy.fillColorAuto().value()) {
-      [ShowTimeConfigHelper setFillColorAuto];
+      showTime.fillColor = nil;
     } else if (configCopy.fillColor().has_value()) {
       UIColor *color = [RCTConvert UIColor:@(configCopy.fillColor().value())];
 
       if (color != nil) {
-        [ShowTimeConfigHelper setFillColor:color];
+        showTime.fillColor = color;
       }
     }
 
@@ -32,44 +39,52 @@ RCT_EXPORT_MODULE(ShowTime)
       UIColor *color = [RCTConvert UIColor:@(configCopy.strokeColor().value())];
 
       if (color != nil) {
-        [ShowTimeConfigHelper setStrokeColor:color];
+        showTime.strokeColor = color;
       }
     }
 
     if (configCopy.strokeWidth().has_value()) {
-      [ShowTimeConfigHelper setStrokeWidth:configCopy.strokeWidth().value()];
+      showTime.strokeWidth = configCopy.strokeWidth().value();
     }
 
     if (configCopy.size().has_value()) {
-      [ShowTimeConfigHelper setSize:configCopy.size().value()];
+      showTime.size = configCopy.size().value();
     }
 
     if (configCopy.disappearAnimation() != nil) {
-      [ShowTimeConfigHelper setDisappearAnimation:configCopy.disappearAnimation()];
+      NSString *animation = configCopy.disappearAnimation();
+
+      if ([animation isEqualToString:@"standard"]) {
+        showTime.disappearAnimation = ShowTimeDisappearAnimation::Standard;
+      } else if ([animation isEqualToString:@"scaleDown"]) {
+        showTime.disappearAnimation = ShowTimeDisappearAnimation::ScaleDown;
+      } else if ([animation isEqualToString:@"scaleUp"]) {
+        showTime.disappearAnimation = ShowTimeDisappearAnimation::ScaleUp;
+      }
     }
 
     if (configCopy.disappearDelay().has_value()) {
-      [ShowTimeConfigHelper setDisappearDelay:configCopy.disappearDelay().value()];
+      showTime.disappearDelay = configCopy.disappearDelay().value();
     }
 
     if (configCopy.shouldShowMultipleTapCount().has_value()) {
-      [ShowTimeConfigHelper setShouldShowMultipleTapCount:configCopy.shouldShowMultipleTapCount().value()];
+      showTime.shouldShowMultipleTapCount = configCopy.shouldShowMultipleTapCount().value();
     }
 
     if (configCopy.multipleTapCountTextColor().has_value()) {
       UIColor *color = [RCTConvert UIColor:@(configCopy.multipleTapCountTextColor().value())];
 
       if (color != nil) {
-        [ShowTimeConfigHelper setMultipleTapCountTextColor:color];
+        showTime.multipleTapCountTextColor = color;
       }
     }
 
     if (configCopy.shouldShowForce().has_value()) {
-      [ShowTimeConfigHelper setShouldShowForce:configCopy.shouldShowForce().value()];
+      showTime.shouldShowForce = configCopy.shouldShowForce().value();
     }
 
     if (configCopy.shouldIgnoreApplePencilEvents().has_value()) {
-      [ShowTimeConfigHelper setShouldIgnoreApplePencilEvents:configCopy.shouldIgnoreApplePencilEvents().value()];
+      showTime.shouldIgnoreApplePencilEvents = configCopy.shouldIgnoreApplePencilEvents().value();
     }
   });
 }
