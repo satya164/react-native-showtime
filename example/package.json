@@ -8,15 +8,15 @@
     "ios": "expo run:ios"
   },
   "dependencies": {
-    "expo": "~55.0.5",
-    "expo-status-bar": "~55.0.4",
-    "react": "19.2.0",
-    "react-native": "0.83.2"
+    "expo": "~59.0.3",
+    "expo-status-bar": "~59.0.0",
+    "react": "19.3.0",
+    "react-native": "0.89.1"
   },
   "private": true,
   "devDependencies": {
-    "expo-dev-client": "~55.0.13",
-    "react-native-builder-bob": "^0.40.18",
+    "expo-dev-client": "~59.0.2",
+    "react-native-builder-bob": "^0.44.1",
     "react-native-monorepo-config": "^0.3.3"
   }
 }

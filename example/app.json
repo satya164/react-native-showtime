@@ -13,7 +13,8 @@
     },
     "ios": {
       "supportsTablet": true,
-      "bundleIdentifier": "showtime.example"
+      "bundleIdentifier": "showtime.example",
+      "useCocoaPods": false
     },
     "android": {
       "adaptiveIcon": {
